@@ -174,4 +174,52 @@
   /* ---------- Vista de lectura ---------- */
   function setMeta(sel, attr, val) { var m = $(sel); if (m) m.setAttribute(attr, val); }
   function iniciarLectura() {
-    var cont =
+    var cont = $("#lectura");
+    var id = new URLSearchParams(location.search).get("id");
+    var todos = ordenados();
+    var i = todos.findIndex(function (p) { return p.id === id; });
+    cont.textContent = "";
+    if (i === -1) {
+      var v = el("div", "vacio");
+      v.appendChild(el("p", null, "No encontramos esa publicación. Puede que el enlace esté incompleto."));
+      var volver = el("a", null, "Volver al inicio"); volver.href = "./index.html";
+      v.appendChild(volver); cont.appendChild(v);
+      return;
+    }
+    var p = todos[i];
+    document.title = p.titulo + " · Tinta y Pausa";
+    setMeta('meta[name="description"]', "content", p.resumen);
+    setMeta('meta[property="og:title"]', "content", p.titulo);
+    setMeta('meta[property="og:description"]', "content", p.resumen);
+
+    var cab = el("header", "lectura-cab");
+    cab.appendChild(el("span", "tipo", TIPOS[p.tipo]));
+    cab.appendChild(el("h1", null, p.titulo));
+    cab.appendChild(el("p", "meta", fecha(p.fecha) + " · " + minutos(p) + " min de lectura"));
+    cont.appendChild(cab);
+
+    var cuerpo = el("div", "cuerpo" + (p.tipo === "meditacion" ? " verso" : ""));
+    p.contenido.forEach(function (t) {
+      if (t.indexOf("## ") === 0) cuerpo.appendChild(el("h2", null, t.slice(3)));
+      else if (t.indexOf("> ") === 0) cuerpo.appendChild(el("blockquote", null, t.slice(2)));
+      else cuerpo.appendChild(el("p", null, t));
+    });
+    cont.appendChild(cuerpo);
+    cont.appendChild(etiquetas(p.etiquetas));
+
+    var pager = $("#pager");
+    function enlace(post, rotulo, cls) {
+      var a = el("a", cls); a.href = "./articulo.html?id=" + encodeURIComponent(post.id);
+      a.appendChild(el("small", null, rotulo));
+      a.appendChild(el("span", null, post.titulo));
+      return a;
+    }
+    var anterior = todos[i + 1], siguiente = todos[i - 1];
+    if (anterior) pager.appendChild(enlace(anterior, "Anterior", "ant"));
+    if (siguiente) pager.appendChild(enlace(siguiente, "Siguiente", "sig"));
+    pager.hidden = !(anterior || siguiente);
+  }
+
+  if (page === "home") { iniciarCita(); iniciarIA(); iniciarFeed(); }
+  if (page === "articulo") iniciarLectura();
+})();

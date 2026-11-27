@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tinta y Pausa by Eddie Rocker · Cita del día, artículos y meditaciones</title>
+<meta name="description" content="Una cita cada día, ensayos breves y meditaciones para leer despacio.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tinta y Pausa by Eddie Rocker">
+<meta property="og:description" content="Una cita cada día, ensayos breves y meditaciones para leer despacio.">
+<meta property="og:image" content="https://edrot1994.github.io/my-blog/img/og.jpg">
+<meta name="theme-color" content="#F3EFE6">
+<link rel="icon" type="image/x-icon" href="./favicon.ico">
+<script>try{var t=localStorage.getItem('tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro');document.documentElement.dataset.tema=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body data-page="home">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <a class="brand" href="./index.html">Tinta y Pausa · Eddie Rocker</a>
+  <nav aria-label="Principal">
+    <a href="./index.html" aria-current="page">Inicio</a>
+    <a href="./sobre-mi.html">Sobre mí</a>
+    <button type="button" id="tema" class="tema" aria-pressed="false">Modo oscuro</button>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="cita" aria-labelledby="cita-t">
+    <h2 id="cita-t" class="cita-fecha">Cita del día</h2>
+    <blockquote class="cita-texto" id="cita-texto"></blockquote>
+    <p class="cita-autor" id="cita-autor"></p>
+    <p class="cita-reflexion" id="cita-reflexion"></p>
+    <div class="acciones">
+      <button type="button" class="btn" id="copiar">Copiar cita</button>
+      <button type="button" class="btn" id="compartir" hidden>Compartir</button>
+      <span class="aviso" id="aviso" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="feed" aria-labelledby="feed-t">
+    <h2 id="feed-t" class="sr">Publicaciones</h2>
+    <div class="barra">
+      <div class="filtros" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="filtro" data-tipo="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="filtro" data-tipo="articulo" aria-pressed="false">Artículos</button>
+        <button type="button" class="filtro" data-tipo="meditacion" aria-pressed="false">Meditaciones</button>
+      </div>
+      <label class="sr" for="buscar">Buscar por título o etiqueta</label>
+      <input id="buscar" type="search" placeholder="Buscar por título o etiqueta" autocomplete="off">
+    </div>
+    <ol class="lista" id="lista"></ol>
+    <p class="vacio" id="vacio" hidden>No hay publicaciones con ese filtro. Prueba otra palabra o elige “Todos”.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="anio"></span> Tinta y Pausa by Eddie Rocker. Escrito despacio.</p>
+</footer>
+<script src="./js/posts.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

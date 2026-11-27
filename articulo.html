@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lectura · Tinta y Pausa</title>
+<meta name="description" content="Lectura en Tinta y Pausa.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lectura · Tinta y Pausa">
+<meta property="og:description" content="Lectura en Tinta y Pausa.">
+<meta property="og:image" content="./img/og.jpg">
+<meta name="theme-color" content="#F3EFE6">
+<script>try{var t=localStorage.getItem('tema')||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro');document.documentElement.dataset.tema=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/styles.css">
+</head>
+<body data-page="articulo">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+  <a class="brand" href="./index.html">Tinta y Pausa</a>
+  <nav aria-label="Principal">
+    <a href="./index.html">Inicio</a>
+    <a href="./sobre-mi.html">Sobre mí</a>
+    <button type="button" id="tema" class="tema" aria-pressed="false">Modo oscuro</button>
+  </nav>
+</header>
+
+<main id="contenido">
+  <article class="lectura" id="lectura">
+    <p class="vacio">Cargando…</p>
+  </article>
+  <nav class="pager" id="pager" aria-label="Más lecturas" hidden></nav>
+</main>
+
+<footer class="site-footer">
+  <p>© <span id="anio"></span> Tinta y Pausa by eddie Rocker. Escrito despacio.</p>
+</footer>
+<script src="./js/posts.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>

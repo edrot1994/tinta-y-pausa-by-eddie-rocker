@@ -41,6 +41,18 @@
     </div>
   </section>
 
+  <section class="cita" aria-labelledby="ia-t">
+    <h2 id="ia-t" class="cita-fecha">Asistente Tinta y Pausa</h2>
+    <p class="cita-reflexion">Dejá una idea suelta o un pensamiento del día y recibí una reflexión breve al estilo de la casa.</p>
+    <label class="sr" for="ia-entrada">Tu idea o pensamiento</label>
+    <textarea id="ia-entrada" rows="3" placeholder="Escribí acá tu idea..." style="width: 100%; margin: 1rem 0; padding: 0.75rem; border-radius: 6px; border: 1px solid currentColor; background: transparent; color: inherit; font-family: inherit; font-size: 1rem; resize: vertical;"></textarea>
+    <div class="acciones">
+      <button type="button" class="btn" id="ia-enviar">Generar reflexión</button>
+      <button type="button" class="btn" id="ia-copiar" hidden>Copiar reflexión</button>
+    </div>
+    <div id="ia-respuesta" class="cita-reflexion" style="margin-top: 1.25rem; white-space: pre-wrap;" hidden></div>
+  </section>
+
   <section class="feed" aria-labelledby="feed-t">
     <h2 id="feed-t" class="sr">Publicaciones</h2>
     <div class="barra">
